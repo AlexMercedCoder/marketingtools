@@ -1,0 +1,64 @@
+/* Global Overrides */
+:root {
+  --primary: #6200ee;
+  --on-primary: #ffffff;
+}
+
+/* Fix for Color Inputs not being clickable in Beer CSS */
+input[type="color"] {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 3.5rem !important;
+    width: 100%;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--outline, #79747e) !important;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+/* Helper text for inputs */
+.helper {
+    font-size: 0.75rem;
+    color: var(--on-surface-variant);
+    margin-top: 4px;
+    display: block;
+}
+
+/* Ensure canvas is centered and looks good */
+canvas {
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+/* Layout utilities */
+.full-width {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.mt-2 { margin-top: 1rem; }
+.mb-2 { margin-bottom: 1rem; }
+
+/* Mobile Nav Logic */
+/* Desktop (Large Screens): Hide Top Nav, No Extra Padding */
+@media only screen and (min-width: 993px) {
+    .mobile-nav {
+        display: none !important;
+    }
+}
+
+/* Mobile/Tablet (Small/Medium): Show Top Nav, Add Padding */
+@media only screen and (max-width: 992px) {
+    .mobile-nav {
+        display: flex !important;
+    }
+    
+    main.responsive {
+        padding-top: 5rem !important; /* Push content down below fixed nav */
+    }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marketer Tools | Free SEO & Marketing Utilities</title>
+    <meta name="description" content="A suite of free client-side marking tools: QR Code Generator, UTM Builder, Meta Tag Preview, and more. Privacy-focused and fast.">
+    <meta name="keywords" content="qr code generator, utm builder, seo tools, meta tag preview, ld-json generator, marketing tools">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Marketer Tools">
+    <meta property="og:description" content="Free client-side marketing utilities. Generate QR codes, build UTM links, and audit your SEO.">
+    <meta property="og:image" content="/logo.png">
+    <meta property="og:type" content="website">
+
+    <!-- Beer CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/beercss@3.5.1/dist/cdn/beer.min.css" rel="stylesheet">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@3.5.1/dist/cdn/beer.min.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.0/dist/cdn/material-dynamic-colors.min.js"></script>
+  </head>
+  <body class="light">
+    <!-- Sidebar Navigation -->
+    <nav class="left drawer" id="menu">
+      <header>
+        <img src="/logo.png" class="circle">
+        <div class="max">
+            <h6>Marketer Tools</h6>
+        </div>
+        <button class="circle transparent small" id="theme-toggle">
+            <i>dark_mode</i>
+        </button>
+      </header>
+      <a href="#qr" class="active">
+        <i>qr_code</i>
+        <span>QR Generator</span>
+      </a>
+      <a href="#utm">
+        <i>link</i>
+        <span>UTM Builder</span>
+      </a>
+      <a href="#meta">
+        <i>description</i>
+        <span>Meta Tags</span>
+      </a>
+      <a href="#json">
+        <i>code</i>
+        <span>LD-JSON</span>
+      </a>
+      <div class="divider"></div>
+      <a href="#slug">
+        <i>short_text</i>
+        <span>Slugify</span>
+      </a>
+      <a href="#og">
+        <i>image</i>
+        <span>OG Preview</span>
+      </a>
+      <div class="divider"></div>
+       <a href="#seo-guide">
+        <i>school</i>
+        <span>SEO Guide</span>
+      </a>
+      <a href="#blog-template">
+        <i>article</i>
+        <span>Blog Template</span>
+      </a>
+      <a href="#ai-prompt">
+        <i>psychology</i>
+        <span>AI Prompter</span>
+      </a>
+      <a href="#robots">
+        <i>smart_toy</i>
+        <span>Robots.txt</span>
+      </a>
+    </nav>
+    
+    <!-- Mobile Header -->
+    <nav class="top mobile-nav">
+        <button class="circle transparent" onclick="ui('open', 'menu')">
+            <i>menu</i>
+        </button>
+        <div class="max center-align">
+            <h6>Marketer Tools</h6>
+        </div>
+        <img src="/logo.png" class="circle">
+    </nav>
+
+    <!-- Main Content -->
+    <main id="app" class="responsive active-tool-container" style="padding-top: 2rem;">
+        <!-- Content injected by main.js -->
+        <article class="round center-align large-padding">
+            <h5>Welcome to Marketer Tools</h5>
+            <p>Select a tool from the sidebar to get started.</p>
+        </article>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
