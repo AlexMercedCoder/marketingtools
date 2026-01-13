@@ -62,3 +62,10 @@ canvas {
         padding-top: 5rem !important; /* Push content down below fixed nav */
     }
 }
+
+/* Sidebar Scroll Fix */
+nav.left {
+    overflow-y: auto !important;
+    max-height: 100vh !important;
+    padding-bottom: 2rem; /* Extra space at bottom */
+}
