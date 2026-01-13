@@ -32,6 +32,8 @@ const routes = {
   '#image': () => import('./tools/image/image.js').then(m => m.renderImageTool(app)),
   '#media': () => import('./tools/media/media.js').then(m => m.renderMediaTool(app)),
   '#pdf': () => import('./tools/pdf/pdf.js').then(m => m.renderPdfTool(app)),
+  '#ocr': () => import('./tools/ocr/ocr.js').then(m => m.renderOcrTool(app)),
+  '#pdf-img': () => import('./tools/pdf-img/pdf-img.js').then(m => m.renderPdfImgTool(app)),
   'default': () => {
     app.innerHTML = `
       <article class="round center-align large-padding">
