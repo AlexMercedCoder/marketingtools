@@ -18,6 +18,22 @@
     <link href="https://cdn.jsdelivr.net/npm/beercss@3.5.1/dist/cdn/beer.min.css" rel="stylesheet">
     <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@3.5.1/dist/cdn/beer.min.js"></script>
     <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.0/dist/cdn/material-dynamic-colors.min.js"></script>
+    
+    <!-- EMERGENCY SW KILL SWITCH -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          if (registrations.length) {
+            console.warn('Found stale Service Workers, unregistering...');
+            for(let registration of registrations) {
+              registration.unregister();
+            }
+            // Optional: Force reload if we found one to ensure clean state
+            // window.location.reload(); 
+          }
+        });
+      }
+    </script>
   </head>
   <body class="light">
     <!-- Sidebar Navigation -->
@@ -72,6 +88,35 @@
       <a href="#robots">
         <i>smart_toy</i>
         <span>Robots.txt</span>
+      </a>
+      <div class="divider"></div>
+       <a href="#keyword">
+        <i>analytics</i>
+        <span>Analyzer</span>
+      </a>
+        <a href="#email">
+        <i>mail</i>
+        <span>Email Tester</span>
+      </a>
+      <a href="#contrast">
+        <i>palette</i>
+        <span>Contrast</span>
+      </a>
+       <a href="#serp">
+        <i>search</i>
+        <span>SERP Sim</span>
+      </a>
+       <a href="#image">
+        <i>image</i>
+        <span>Image Opt</span>
+      </a>
+       <a href="#pdf">
+        <i>picture_as_pdf</i>
+        <span>PDF Tools</span>
+      </a>
+      <a href="#media">
+        <i>movie_creation</i>
+        <span>Media Studio</span>
       </a>
     </nav>
     

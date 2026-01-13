@@ -1,6 +1,15 @@
 import './style.css';
 import { StorageService } from './services/storage.js';
 
+// Force unregister stale SWs (Fix for mismatched localhost cache)
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function(registrations) {
+    for(let registration of registrations) {
+      registration.unregister();
+    }
+  });
+}
+
 // Router Logic
 const app = document.getElementById('app');
 const navLinks = document.querySelectorAll('nav a');
@@ -16,6 +25,13 @@ const routes = {
   '#blog-template': () => import('./tools/blog-template/blog-template.js').then(m => m.renderBlogTemplateTool(app)),
   '#ai-prompt': () => import('./tools/ai-prompt/ai-prompt.js').then(m => m.renderAiPromptTool(app)),
   '#robots': () => import('./tools/robots/robots.js').then(m => m.renderRobotsTool(app)),
+  '#keyword': () => import('./tools/keyword/keyword.js').then(m => m.renderKeywordTool(app)),
+  '#email': () => import('./tools/email/email.js').then(m => m.renderEmailTool(app)),
+  '#contrast': () => import('./tools/contrast/contrast.js').then(m => m.renderContrastTool(app)),
+  '#serp': () => import('./tools/serp/serp.js').then(m => m.renderSerpTool(app)),
+  '#image': () => import('./tools/image/image.js').then(m => m.renderImageTool(app)),
+  '#media': () => import('./tools/media/media.js').then(m => m.renderMediaTool(app)),
+  '#pdf': () => import('./tools/pdf/pdf.js').then(m => m.renderPdfTool(app)),
   'default': () => {
     app.innerHTML = `
       <article class="round center-align large-padding">
@@ -27,6 +43,9 @@ const routes = {
             <button class="chip" onclick="location.hash='#utm'">UTM Builder</button>
             <button class="chip" onclick="location.hash='#seo-guide'">SEO Guide</button>
             <button class="chip" onclick="location.hash='#robots'">Robots.txt</button>
+            <button class="chip" onclick="location.hash='#image'">Image Optimizer</button>
+            <button class="chip" onclick="location.hash='#pdf'">PDF Tools</button>
+            <button class="chip" onclick="location.hash='#media'">Media Studio</button>
         </div>
       </article>
     `;
